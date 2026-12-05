@@ -894,8 +894,26 @@
       // 項目：date（日時）/ title（会・催し名）/ venue（会場）/ role（出番の内容）/ sourceUrl・sourceLabel（確認先）
       (function () {
         var SHOWS = {
-          showsIroku: [],
-          showsAisho: []
+          showsIroku: [
+            {
+              date: '12月7日（月）19:00開演（18:30開場）',
+              title: '明大若手落語会④ 桂竹千代真打昇進記念',
+              venue: 'ばばん場（高田馬場）',
+              role: '出演：桂竹千代、立川がじら、金原亭馬吉、立川笑王丸、春風亭一呂久。木戸銭2,500円',
+              sourceUrl: 'https://yosemiru.com/event/babanba-2026-12-07-明大若手落語会桂竹千代真打昇進記念?returnTo=%2Fperformer%2F%25E6%2598%25A5%25E9%25A2%25A8%25E4%25BA%25AD%25E4%25B8%2580%25E5%2591%2582%25E4%25B9%2585',
+              sourceLabel: '寄席ミル（よせみる）'
+            }
+          ],
+          showsAisho: [
+            {
+              date: '12月9日（水）18:45開演（18:20開場）',
+              title: '第14回 春風亭昇也独演会 ― 昇也の挑戦！',
+              venue: '日本橋社会教育会館 8階ホール',
+              role: '前座を務めます。チラシに名前は載っていませんが、師匠・昇也の独演会で開口一番を担います。前売・予約3,000円／当日3,300円（全席自由）',
+              sourceUrl: 'https://x.com/officematsuba/status/2128277513902375258/photo/1?a=heoziBaPmwnHU8A5O1I&s=46',
+              sourceLabel: '主催・オフィスマツバのX投稿'
+            }
+          ]
         };
         Object.keys(SHOWS).forEach(function (id) {
           var list = document.getElementById(id);
