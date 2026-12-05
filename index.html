@@ -549,6 +549,7 @@
       <a href="#home-add">ホーム追加</a>
       <a href="#profiles">二人</a>
       <a href="#shutsuen">出番情報</a>
+      <a href="#kouhai">後輩たちの出番</a>
       <a href="#cards">カード集</a>
       <a href="#quiz">クイズ</a>
       <a href="#glossary">用語集</a>
@@ -643,7 +644,18 @@
         </div>
       </section>
 
-      <!-- ===== 3. カード集 ===== -->
+      <!-- ===== 3. 後輩たちの出番 ===== -->
+      <section id="kouhai">
+        <h2 class="sec">後輩たちの出番</h2>
+        <p class="sec-lead">二人の古巣、明治大学落語研究会の学生たちの高座です。後輩たちの会も、どうぞご一緒に。</p>
+        <div class="show-list" id="showsKouhai">
+          <div class="show-empty">
+            <p>いま掲載できる後輩たちの出番はありません。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 4. カード集 ===== -->
       <section id="cards">
         <h2 class="sec">応援カード集</h2>
         <p class="sec-lead">「一門って何？」から調べた解説カード全6枚。タップすると大きく表示されます。</p>
@@ -721,7 +733,7 @@
         </div>
       </section>
 
-      <!-- ===== 4. クイズ ===== -->
+      <!-- ===== 5. クイズ ===== -->
       <section id="quiz">
         <h2 class="sec">落語クイズ</h2>
         <p class="sec-lead">カードの内容から全8問。答えを選ぶと、その場で答え合わせができます。</p>
@@ -731,7 +743,7 @@
         </div>
       </section>
 
-      <!-- ===== 5. 用語集 ===== -->
+      <!-- ===== 6. 用語集 ===== -->
       <section id="glossary">
         <h2 class="sec">用語集</h2>
         <p class="sec-lead">寄席や落語の話に出てくる言葉を、短くまとめました。</p>
@@ -809,7 +821,7 @@
         </div>
       </section>
 
-      <!-- ===== 6. 公式リンク ===== -->
+      <!-- ===== 7. 公式リンク ===== -->
       <section id="links">
         <h2 class="sec">公式リンク</h2>
         <p class="sec-lead">二人の所属団体の公式サイトです。</p>
@@ -897,6 +909,46 @@
             card.appendChild(dl);
             list.appendChild(card);
           });
+        });
+      })();
+
+      // ---- 後輩たちの出番 ----
+      // 明治Link「カレンダー登録」の予定一覧フィードから、団体名が「落語研究会」の行だけを
+      // 抜き出したもの（2026-12-05時点・開催日が今日以降・中止なし・開催日順）。
+      // 項目：date（日付・曜日）/ time（開始時刻）/ title（イベント名）/ venue（会場名）
+      // フィードに無い項目は推測で補わず「未定」と書くこと。住所・個人名は載せない。
+      (function () {
+        var KOUHAI = [
+          { date: '12月6日（日）', time: '17:00', title: '悪の早関寄席', venue: '早稲田大学戸山キャンパス' },
+          { date: '12月6日（日）', time: '18:45', title: '雀鳴・鹿鳴二人会', venue: '新川区民館' },
+          { date: '12月12日（土）', time: '14:00', title: '寒稽古・文芸ばなしの会', venue: '東上野区民館' },
+          { date: '12月19日（土）', time: '未定', title: '果菜・狂鶏二人会', venue: '未定' }
+        ];
+        var list = document.getElementById('showsKouhai');
+        if (!list || !KOUHAI.length) return;
+        list.innerHTML = '';
+        KOUHAI.forEach(function (s) {
+          var card = document.createElement('article');
+          card.className = 'show-card';
+          var date = document.createElement('p');
+          date.className = 'show-date';
+          date.textContent = s.date;
+          card.appendChild(date);
+          var h = document.createElement('h4');
+          h.textContent = s.title;
+          card.appendChild(h);
+          var dl = document.createElement('dl');
+          [['開始時刻', s.time], ['会場', s.venue]].forEach(function (row) {
+            var div = document.createElement('div');
+            var dt = document.createElement('dt');
+            dt.textContent = row[0];
+            var dd = document.createElement('dd');
+            dd.textContent = row[1];
+            div.appendChild(dt); div.appendChild(dd);
+            dl.appendChild(div);
+          });
+          card.appendChild(dl);
+          list.appendChild(card);
         });
       })();
 
