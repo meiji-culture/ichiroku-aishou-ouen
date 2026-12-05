@@ -295,6 +295,37 @@
         font-family: "Shippori Mincho", serif;
         font-size: 1.12rem; margin: 0 0 .4rem;
       }
+      .show-card h4 button.flyer-btn {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        text-align: left;
+        text-decoration: underline;
+        text-decoration-color: var(--gold);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+      }
+      .show-card h4 button.flyer-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .show-card h4 .flyer-hint {
+        display: inline-block;
+        margin-left: .55em;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        font-size: .78rem;
+        font-weight: 700;
+        color: var(--shikon-soft);
+        vertical-align: middle;
+      }
+      @media (prefers-color-scheme: dark) {
+        .show-card h4 .flyer-hint { color: var(--gold-bright); }
+      }
+      .show-card dd .map-hint {
+        font-size: .8rem; font-weight: 400;
+        color: var(--ink-sub); margin-left: .35em;
+      }
       .show-card dl { margin: 0; font-size: .93rem; }
       .show-card dl div { display: flex; gap: .7rem; padding: .3rem 0; }
       .show-card dt { flex: 0 0 4.6em; font-weight: 700; color: var(--ink-sub); font-size: .85rem; padding-top: .15em; }
@@ -647,7 +678,7 @@
       <!-- ===== 3. 後輩たちの出番 ===== -->
       <section id="kouhai">
         <h2 class="sec">後輩たちの出番</h2>
-        <p class="sec-lead">二人の古巣、明治大学落語研究会の学生たちの高座です。後輩たちの会も、どうぞご一緒に。</p>
+        <p class="sec-lead">二人の古巣、明治大学落語研究会の学生たちの高座です。後輩たちの会も、どうぞご一緒に。会の名前をタップするとチラシが大きく表示され、会場名をタップすると地図が開きます。</p>
         <div class="show-list" id="showsKouhai">
           <div class="show-empty">
             <p>いま掲載できる後輩たちの出番はありません。</p>
@@ -916,13 +947,38 @@
       // 明治Link「カレンダー登録」の予定一覧フィードから、団体名が「落語研究会」の行だけを
       // 抜き出したもの（2026-12-05時点・開催日が今日以降・中止なし・開催日順）。
       // 項目：date（日付・曜日）/ time（開始時刻）/ title（イベント名）/ venue（会場名）
+      //       note（備考の補足）/ flyer（チラシ画像）/ map（会場の地図リンク）
       // フィードに無い項目は推測で補わず「未定」と書くこと。住所・個人名は載せない。
+      // 題名をタップするとチラシが、会場名をタップするとGoogleマップが開く。
       (function () {
         var KOUHAI = [
-          { date: '12月6日（日）', time: '17:00', title: '悪の早関寄席', venue: '早稲田大学戸山キャンパス' },
-          { date: '12月6日（日）', time: '18:45', title: '雀鳴・鹿鳴二人会', venue: '新川区民館' },
-          { date: '12月12日（土）', time: '14:00', title: '寒稽古・文芸ばなしの会', venue: '東上野区民館' },
-          { date: '12月19日（土）', time: '未定', title: '果菜・狂鶏二人会', venue: '未定' }
+          {
+            date: '12月6日（日）', time: '17:00', title: '悪の早関寄席',
+            venue: '早稲田大学戸山キャンパス',
+            map: 'https://www.google.com/maps/search/?api=1&query=早稲田大学戸山キャンパス+東京都新宿区戸山1-24-1',
+            flyer: 'img15.webp',
+            note: '16:30開場／1F 茶室。出演：柿梅亭果菜、宇田川鶏市、宴児家小喧坊、宴会亭焼酎、関大亭恵比羅、浪漫亭朱羽来、千里家詩詠来、花の家かぐら。ゲスト：駿河亭悪團治'
+          },
+          {
+            date: '12月6日（日）', time: '18:45', title: '雀鳴・鹿鳴二人会',
+            venue: '新川区民館',
+            map: 'https://www.google.com/maps/search/?api=1&query=新川区民館+東京都中央区新川1-26-1',
+            flyer: 'img16.webp',
+            note: '18:30開場。「宗悦殺し」（真景累ヶ淵より）、「富久」ほか各一席。友情出演：和泉家虎朝、田町家刻'
+          },
+          {
+            date: '12月12日（土）', time: '14:00', title: '寒稽古・文芸ばなしの会',
+            venue: '東上野区民館',
+            map: 'https://www.google.com/maps/search/?api=1&query=東上野区民館+東京都台東区東上野3-24-6',
+            flyer: 'img17.webp',
+            note: '13:30開場／301和室。「あんま」和泉家柳蔵、「水神」宇田川狂鶏、「猿ヶ島」豆亭くろみ、「お国と五平」和泉家柳蔵'
+          },
+          {
+            date: '12月19日（土）', time: '未定', title: '果菜・狂鶏二人会',
+            venue: '未定',
+            flyer: 'img18.webp',
+            note: '柿梅亭果菜「寝床」、宇田川狂鶏「猫の災難」。開口一番：和泉家熊隼'
+          }
         ];
         var list = document.getElementById('showsKouhai');
         if (!list || !KOUHAI.length) return;
@@ -935,18 +991,62 @@
           date.textContent = s.date;
           card.appendChild(date);
           var h = document.createElement('h4');
-          h.textContent = s.title;
+          if (s.flyer) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'flyer-btn';
+            btn.setAttribute('data-view', s.flyer);
+            btn.setAttribute('data-title', s.title + ' ― チラシ');
+            btn.textContent = s.title;
+            var hint = document.createElement('span');
+            hint.className = 'flyer-hint';
+            hint.textContent = 'チラシを見る →';
+            btn.appendChild(hint);
+            h.appendChild(btn);
+          } else {
+            h.textContent = s.title;
+          }
           card.appendChild(h);
           var dl = document.createElement('dl');
-          [['開始時刻', s.time], ['会場', s.venue]].forEach(function (row) {
-            var div = document.createElement('div');
-            var dt = document.createElement('dt');
-            dt.textContent = row[0];
-            var dd = document.createElement('dd');
-            dd.textContent = row[1];
-            div.appendChild(dt); div.appendChild(dd);
-            dl.appendChild(div);
-          });
+          // 開始時刻
+          var divTime = document.createElement('div');
+          var dtTime = document.createElement('dt');
+          dtTime.textContent = '開始時刻';
+          var ddTime = document.createElement('dd');
+          ddTime.textContent = s.time;
+          divTime.appendChild(dtTime); divTime.appendChild(ddTime);
+          dl.appendChild(divTime);
+          // 会場（地図リンクつき）
+          var divVenue = document.createElement('div');
+          var dtVenue = document.createElement('dt');
+          dtVenue.textContent = '会場';
+          var ddVenue = document.createElement('dd');
+          if (s.map) {
+            var a = document.createElement('a');
+            a.href = s.map;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = s.venue;
+            ddVenue.appendChild(a);
+            var mapHint = document.createElement('span');
+            mapHint.className = 'map-hint';
+            mapHint.textContent = '（タップで地図）';
+            ddVenue.appendChild(mapHint);
+          } else {
+            ddVenue.textContent = s.venue;
+          }
+          divVenue.appendChild(dtVenue); divVenue.appendChild(ddVenue);
+          dl.appendChild(divVenue);
+          // 補足
+          if (s.note) {
+            var divNote = document.createElement('div');
+            var dtNote = document.createElement('dt');
+            dtNote.textContent = '補足';
+            var ddNote = document.createElement('dd');
+            ddNote.textContent = s.note;
+            divNote.appendChild(dtNote); divNote.appendChild(ddNote);
+            dl.appendChild(divNote);
+          }
           card.appendChild(dl);
           list.appendChild(card);
         });
@@ -957,7 +1057,7 @@
         var dialog = document.getElementById('viewer');
         var img = document.getElementById('viewerImg');
         var title = document.getElementById('viewerTitle');
-        document.querySelectorAll('button.thumb').forEach(function (btn) {
+        document.querySelectorAll('button[data-view]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             img.src = btn.getAttribute('data-view');
             img.alt = btn.getAttribute('data-title') + 'の拡大表示';
